@@ -194,3 +194,13 @@ print("\nFeature Distributions:")
 for column in new_features:
     print(f"\n{column}")
     print(df[column].value_counts(dropna=False))
+
+
+# ==========================================================
+# 14. EXPORT DATASET
+# ==========================================================
+
+df.to_csv(OUTPUT_FILE, index=False)
+
+print(f"Final Dataset Shape: {df.shape}")
+print(f"File Saved At: {OUTPUT_FILE}")
