@@ -159,3 +159,38 @@ df["Stay Category"] = pd.cut(
     bins=[-1, 3, 7, float("inf")],
     labels=["Short Stay", "Medium Stay", "Long Stay"]
 )
+
+# ==========================================================
+# 13. VALIDATION
+# ==========================================================
+
+print("\n" + "=" * 60)
+print("FEATURE ENGINEERING VALIDATION")
+print("=" * 60)
+
+new_features = [
+    "Length of Stay",
+    "Age Group",
+    "Billing Category",
+    "Admission Year",
+    "Admission Month",
+    "Admission Month Number",
+    "Admission Quarter",
+    "Admission Day",
+    "Weekend Admission",
+    "Stay Category"
+]
+
+print("\nNew Features:")
+print(df[new_features].head())
+
+
+print("\nMissing Values in New Features:")
+print(df[new_features].isnull().sum())
+
+
+print("\nFeature Distributions:")
+
+for column in new_features:
+    print(f"\n{column}")
+    print(df[column].value_counts(dropna=False))
