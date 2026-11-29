@@ -85,3 +85,46 @@ df["Age Group"] = pd.cut(
 
 print("Age Group created successfully.")
 
+# ==========================================================
+# 6. BILLING CATEGORY
+# ==========================================================
+
+billing_percentile = df["Billing Amount"].rank(
+    method="average",
+    pct=True
+)
+
+df["Billing Category"] = pd.cut(
+    billing_percentile,
+    bins=[0, 1/3, 2/3, 1],
+    labels=["Low", "Medium", "High"],
+    include_lowest=True
+)
+
+print("Billing Category created successfully.")
+
+
+# ==========================================================
+# 7. ADMISSION YEAR
+# ==========================================================
+
+df["Admission Year"] = df["Date of Admission"].dt.year
+
+
+# ==========================================================
+# 8. ADMISSION MONTH
+# ==========================================================
+
+df["Admission Month"] = df["Date of Admission"].dt.month_name()
+
+df["Admission Month Number"] = df["Date of Admission"].dt.month
+
+
+# ==========================================================
+# 9. ADMISSION QUARTER
+# ==========================================================
+
+df["Admission Quarter"] = (
+    df["Date of Admission"].dt.quarter
+    .map(lambda x: f"Q{x}" if pd.notna(x) else None)
+)
