@@ -128,3 +128,34 @@ df["Admission Quarter"] = (
     df["Date of Admission"].dt.quarter
     .map(lambda x: f"Q{x}" if pd.notna(x) else None)
 )
+
+# ==========================================================
+# 10. ADMISSION DAY
+# ==========================================================
+
+df["Admission Day"] = df["Date of Admission"].dt.day_name()
+
+
+# ==========================================================
+# 11. WEEKEND ADMISSION
+# ==========================================================
+
+df["Weekend Admission"] = df["Date of Admission"].dt.dayofweek >= 5
+
+df["Weekend Admission"] = df["Weekend Admission"].map(
+    {
+        True: "Weekend",
+        False: "Weekday"
+    }
+)
+
+
+# ==========================================================
+# 12. STAY CATEGORY
+# ==========================================================
+
+df["Stay Category"] = pd.cut(
+    df["Length of Stay"],
+    bins=[-1, 3, 7, float("inf")],
+    labels=["Short Stay", "Medium Stay", "Long Stay"]
+)
