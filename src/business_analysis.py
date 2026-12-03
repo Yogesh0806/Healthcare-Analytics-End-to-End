@@ -2,3 +2,15 @@
 Healthcare Analytics End-to-End
 Step 6: Business Analysis
 """
+
+import pandas as pd
+from pathlib import Path
+
+# Paths
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATASET_DIR = BASE_DIR / "Dataset"
+
+INPUT_FILE = DATASET_DIR / "feature_engineered_healthcare_dataset.csv"
+
+# Load dataset
+df = pd.read_csv(INPUT_FILE)
