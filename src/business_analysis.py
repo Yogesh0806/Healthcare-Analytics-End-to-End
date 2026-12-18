@@ -14,3 +14,7 @@ INPUT_FILE = DATASET_DIR / "feature_engineered_healthcare_dataset.csv"
 
 # Load dataset
 df = pd.read_csv(INPUT_FILE)
+
+print("=" * 60)
+print("HEALTHCARE BUSINESS ANALYSIS")
+print("=" * 60)
