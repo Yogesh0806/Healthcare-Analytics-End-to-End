@@ -47,3 +47,10 @@ stay_analysis = (
 )
 
 print(stay_analysis.round(2))
+
+
+# 5. Yearly admission trend
+print("\n5. YEARLY ADMISSION TREND")
+
+yearly_admissions = df["Admission Year"].value_counts().sort_index()
+print(yearly_admissions)
