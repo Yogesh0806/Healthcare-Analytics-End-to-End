@@ -24,3 +24,9 @@ print("\n1. TOP 10 MEDICAL CONDITIONS")
 
 conditions = df["Medical Condition"].value_counts().head(10)
 print(conditions)
+
+# 2. Average billing by admission type
+print("\n2. AVERAGE BILLING BY ADMISSION TYPE")
+
+billing = df.groupby("Admission Type")["Billing Amount"].mean()
+print(billing.sort_values(ascending=False).round(2))
