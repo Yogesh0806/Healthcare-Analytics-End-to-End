@@ -30,3 +30,9 @@ print("\n2. AVERAGE BILLING BY ADMISSION TYPE")
 
 billing = df.groupby("Admission Type")["Billing Amount"].mean()
 print(billing.sort_values(ascending=False).round(2))
+
+# 3. Admissions by age group
+print("\n3. ADMISSIONS BY AGE GROUP")
+
+age_analysis = df["Age Group"].value_counts().sort_index()
+print(age_analysis)
