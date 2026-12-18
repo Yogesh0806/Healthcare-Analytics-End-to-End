@@ -54,3 +54,14 @@ print("\n5. YEARLY ADMISSION TREND")
 
 yearly_admissions = df["Admission Year"].value_counts().sort_index()
 print(yearly_admissions)
+
+# 6. Monthly admission trend
+print("\n6. MONTHLY ADMISSION TREND")
+
+monthly_admissions = (
+    df.groupby("Admission Month Number")
+    .size()
+    .sort_index()
+)
+
+print(monthly_admissions)
