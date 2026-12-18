@@ -65,3 +65,8 @@ monthly_admissions = (
 )
 
 print(monthly_admissions)
+
+
+print("\n" + "=" * 60)
+print("BUSINESS ANALYSIS COMPLETED")
+print("=" * 60)
