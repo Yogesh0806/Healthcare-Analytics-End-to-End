@@ -36,3 +36,14 @@ print("\n3. ADMISSIONS BY AGE GROUP")
 
 age_analysis = df["Age Group"].value_counts().sort_index()
 print(age_analysis)
+
+# 4. Average length of stay by medical condition
+print("\n4. AVERAGE LENGTH OF STAY BY CONDITION")
+
+stay_analysis = (
+    df.groupby("Medical Condition")["Length of Stay"]
+    .mean()
+    .sort_values(ascending=False)
+)
+
+print(stay_analysis.round(2))
