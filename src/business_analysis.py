@@ -18,3 +18,9 @@ df = pd.read_csv(INPUT_FILE)
 print("=" * 60)
 print("HEALTHCARE BUSINESS ANALYSIS")
 print("=" * 60)
+
+# 1. Most common medical conditions
+print("\n1. TOP 10 MEDICAL CONDITIONS")
+
+conditions = df["Medical Condition"].value_counts().head(10)
+print(conditions)
